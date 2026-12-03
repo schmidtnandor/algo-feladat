@@ -1,11 +1,612 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Büfé</title>
-</head>
-<body>
-    
-</body>
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diákbüfé</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: auto;
+        scroll-padding-top: 16px;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: #023e8a;
+        font:
+          18px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.2;
+        margin: 0 0 12px;
+        color: #023e8a;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 7vw, 4rem);
+      }
+      h2 {
+        font-size: clamp(1.7rem, 4vw, 2.3rem);
+      }
+      p {
+        margin: 0 0 14px;
+        max-width: 62ch;
+      }
+      a {
+        color: #023e8a;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 2px;
+      }
+      ::selection {
+        background: #023e8a;
+        color: #ffffff;
+      }
+
+      :focus {
+        outline: none;
+      }
+      :focus-visible {
+        outline: 4px solid #023e8a;
+        outline-offset: 3px;
+        background-color: #ade8f4;
+        color: #023e8a;
+      }
+      .sotet :focus-visible {
+        outline-color: #ade8f4;
+        background-color: #ffffff;
+        color: #023e8a;
+      }
+
+      .tartaly {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      .sotet {
+        background: #023e8a;
+        color: #ffffff;
+      }
+      .sotet a {
+        color: #ffffff;
+      }
+
+      .nyito {
+        background: #ade8f4;
+        border-bottom: 8px solid #0096c7;
+        padding: 48px 0 40px;
+      }
+      .nyito .alcim {
+        font-size: 1.3rem;
+        max-width: 40ch;
+      }
+      .gombsor {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .gomb {
+        display: inline-block;
+        min-height: 52px;
+        padding: 12px 22px;
+        font: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        background: #023e8a;
+        color: #ffffff;
+        border: 3px solid #023e8a;
+      }
+      .gomb:hover {
+        background: #ffffff;
+        color: #023e8a;
+      }
+      .gomb.masodlagos {
+        background: #ffffff;
+        color: #023e8a;
+      }
+      .gomb.masodlagos:hover {
+        background: #023e8a;
+        color: #ffffff;
+      }
+
+      section {
+        padding: 44px 0;
+      }
+      section + section {
+        border-top: 4px solid #0096c7;
+      }
+
+      .tablazat {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+      }
+      caption {
+        text-align: left;
+        font-weight: 700;
+        padding: 0 0 8px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 2px solid #0096c7;
+      }
+      thead th {
+        background: #023e8a;
+        color: #ffffff;
+        border-bottom: 0;
+      }
+      tbody tr:nth-child(even) {
+        background: #ade8f4;
+      }
+      td.ar,
+      th.ar {
+        text-align: right;
+        white-space: nowrap;
+        font-weight: 700;
+      }
+      .arinfo {
+        background: #ade8f4;
+        border: 3px solid #0096c7;
+        padding: 14px 16px;
+        margin-top: 16px;
+        max-width: none;
+      }
+
+      .racs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+        margin: 20px 0;
+      }
+      .kartya {
+        background: #ffffff;
+        border: 3px solid #023e8a;
+        padding: 18px;
+      }
+
+      form {
+        max-width: 640px;
+      }
+      fieldset {
+        border: 3px solid #023e8a;
+        margin: 0 0 20px;
+        padding: 14px 18px 8px;
+      }
+      legend {
+        font-weight: 700;
+        padding: 0 8px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin: 0 0 6px;
+      }
+      .mezo {
+        margin: 0 0 18px;
+      }
+      input[type="text"],
+      input[type="email"],
+      select,
+      textarea {
+        width: 100%;
+        min-height: 52px;
+        padding: 10px 12px;
+        font: inherit;
+        background: #ffffff;
+        color: #023e8a;
+        border: 3px solid #023e8a;
+        border-radius: 0;
+      }
+      textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #023e8a;
+      }
+      .valasztas {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 10px;
+        padding: 6px 0;
+      }
+      input,
+      select,
+      textarea,
+      button,
+      option {
+        color: #023e8a;
+        border-color: #023e8a;
+      }
+      .valasztas input {
+        width: 26px;
+        height: 26px;
+        margin: 0;
+        flex: none;
+        accent-color: #023e8a;
+        color: #023e8a;
+        background-color: #ffffff;
+        border-color: #023e8a;
+      }
+      .valasztas label {
+        margin: 0;
+        font-weight: 400;
+        flex: 1;
+      }
+
+      #hirlevel {
+        background: #ade8f4;
+      }
+      #hirlevel .kartya {
+        background: #ffffff;
+      }
+
+      footer.sotet {
+        border-top: 8px solid #0096c7;
+        padding: 36px 0;
+      }
+      footer .racs {
+        margin: 0;
+      }
+      footer h2 {
+        color: #ffffff;
+        font-size: 1.4rem;
+      }
+      footer p {
+        max-width: none;
+      }
+      footer a {
+        display: inline-block;
+        padding: 6px 0;
+        font-weight: 700;
+      }
+
+      @media (max-width: 560px) {
+        body {
+          font-size: 17px;
+        }
+      }
+      @media print {
+        body {
+          font-size: 12pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="tartalom" tabindex="-1">
+      <div class="nyito">
+        <div class="tartaly">
+          <h1>Diákbüfé</h1>
+          <p class="alcim">
+            Finom ételek és italok minden mennyiségben. Rendelj előre, hogy ne
+            kelljen várnod!
+          </p>
+          <div class="gombsor">
+            <a class="gomb" href="#menu">Menü és árak</a>
+            <a class="gomb masodlagos" href="#elorendeles"
+              >Előrendelés leadása</a
+            >
+            <a class="gomb masodlagos" href="#hirlevel"
+              >Feliratkozás a hírlevéle</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <section id="menu" aria-labelledby="menu-cim">
+        <div class="tartaly">
+          <h2 id="menu-cim">Menü és árak</h2>
+          <p>
+            Szendvicsek, péksütemények és italok minden szünetben. Az előrendelt
+            ételek a pulton, külön átvevőhelyen várnak rád.
+          </p>
+          <div class="tablazat">
+            <table>
+              <caption>
+                Kapható ételek és italok
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Étel / ital</th>
+                  <th scope="col"></th>
+                  <th scope="col" class="ar">Ár</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Sajtos-sonkás szendvics</th>
+                  <td>Félbarna kenyér, sonka, sajt, saláta</td>
+                  <td class="ar">450 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Melegszendvics</th>
+                  <td>Sonka, sajt, kukorica</td>
+                  <td class="ar">550 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pizzaszelet</th>
+                  <td>Paradicsomos, sajtos</td>
+                  <td class="ar">400 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Túrós táska</th>
+                  <td>Édes, vaníliás túró</td>
+                  <td class="ar">350 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Joghurt</th>
+                  <td>Natúr vagy gyümölcsös</td>
+                  <td class="ar">300 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Friss gyümölcs</th>
+                  <td>Alma vagy banán</td>
+                  <td class="ar">250 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tea</th>
+                  <td>Gyümölcs vagy fekete, cukor nélkül</td>
+                  <td class="ar">200 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ásványvíz</th>
+                  <td>0,5 l, szénsavas vagy mentes</td>
+                  <td class="ar">250 Ft</td>
+                </tr>
+              </tbody>
+            </table>
+            <table>
+              <caption></caption>
+              <thead>
+                <tr>
+                  <th scope="col">Diétás ételek</th>
+                  <th scope="col">Diéta</th>
+                  <th scope="col" class="ar">Ár</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Zöldséges wrap</th>
+                  <td>Vegán, laktózmentes</td>
+                  <td class="ar">650 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Gluténmentes szendvics</th>
+                  <td>Gluténmentes</td>
+                  <td class="ar">650 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tojásos-sajtos kifli</th>
+                  <td>Vegetáriánus</td>
+                  <td class="ar">450 Ft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Laktózmentes joghurt</th>
+                  <td>Laktózmentes, vegetáriánus</td>
+                  <td class="ar">350 Ft</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="arinfo">
+            <strong>Az árak évente kétszer változnak.</strong> A fenti árak a
+            2026/27-es tanév első félévére érvényesek. A következő árváltozásról
+            a hírlevélben és ezen az oldalon is időben szólunk.
+          </p>
+        </div>
+      </section>
+
+      <section id="elorendeles" aria-labelledby="elo-cim">
+        <div class="tartaly">
+          <h2 id="elo-cim">Előrendelés</h2>
+          <p>
+            Válaszd ki, mit kérsz, és melyik szünetben veszed át. A rendelésedet
+            összekészítjük, így nem kell sorban állnod. Rendelni a kívánt szünet
+            előtti szünet végéig lehet. Fizetés az átvételkor, a büfében.
+          </p>
+
+          <form
+            action="mailto:bufe@diakbufe.example"
+            method="post"
+            enctype="text/plain"
+          >
+            <div class="mezo">
+              <label for="nev">Neved</label>
+              <input
+                type="text"
+                id="nev"
+                name="nev"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="mezo">
+              <label for="osztaly">Osztályod</label>
+              <input
+                type="text"
+                id="osztaly"
+                name="osztaly"
+                placeholder="Például: 11.B"
+                required
+              />
+            </div>
+            <div class="mezo">
+              <label for="szunet">Melyik szünetben veszed át?</label>
+              <select id="szunet" name="szunet" required>
+                <option value="">Válassz szünetet</option>
+                <option>1. szünet</option>
+                <option>2. szünet</option>
+                <option>3. szünet</option>
+                <option>4. szünet</option>
+                <option>5. szünet</option>
+                <option>6. szünet</option>
+              </select>
+            </div>
+
+            <fieldset>
+              <legend>Mit kérsz?</legend>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="t1"
+                  name="tetel"
+                  value="Sajtos-sonkás szendvics"
+                /><label for="t1">Sajtos-sonkás szendvics (450 Ft)</label>
+              </div>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="t2"
+                  name="tetel"
+                  value="Melegszendvics"
+                /><label for="t2">Melegszendvics (550 Ft)</label>
+              </div>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="t3"
+                  name="tetel"
+                  value="Pizzaszelet"
+                /><label for="t3">Pizzaszelet (400 Ft)</label>
+              </div>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="t4"
+                  name="tetel"
+                  value="Túrós táska"
+                /><label for="t4">Túrós táska (350 Ft)</label>
+              </div>
+              <div class="valasztas">
+                <input type="checkbox" id="t5" name="tetel" value="Tea" /><label
+                  for="t5"
+                  >Tea (200 Ft)</label
+                >
+              </div>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="t6"
+                  name="tetel"
+                  value="Ásványvíz"
+                /><label for="t6">Ásványvíz (250 Ft)</label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Diétás menü</legend>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="d1"
+                  name="dietas"
+                  value="Zöldséges wrap (vegán)"
+                /><label for="d1">Zöldséges wrap, vegán (650 Ft)</label>
+              </div>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="d2"
+                  name="dietas"
+                  value="Gluténmentes szendvics"
+                /><label for="d2">Gluténmentes szendvics (650 Ft)</label>
+              </div>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="d3"
+                  name="dietas"
+                  value="Tojásos-sajtos kifli"
+                /><label for="d3">Tojásos-sajtos kifli (450 Ft)</label>
+              </div>
+              <div class="valasztas">
+                <input
+                  type="checkbox"
+                  id="d4"
+                  name="dietas"
+                  value="Laktózmentes joghurt"
+                /><label for="d4">Laktózmentes joghurt (350 Ft)</label>
+              </div>
+            </fieldset>
+
+            <div class="mezo">
+              <label for="megjegyzes">Megjegyzés</label>
+              <textarea id="megjegyzes" name="megjegyzes"></textarea>
+            </div>
+            <button class="gomb" type="submit">Előrendelés elküldése</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="hirlevel" aria-labelledby="hir-cim">
+        <div class="tartaly">
+          <h2 id="hir-cim">Iratkozz fel a hírlevélre</h2>
+          <div class="kartya">
+            <p>
+              <strong>Hetente egyszer</strong> küldünk levelet: a heti menüt, az
+              új ételeket, és szólunk az árváltozásról is.
+            </p>
+          </div>
+          <form
+            action="mailto:bufe@diakbufe.example"
+            method="post"
+            enctype="text/plain"
+            style="margin-top: 20px"
+          >
+            <div class="mezo">
+              <label for="email">E-mail-címed (kötelező)</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="nev@példa.hu"
+                required
+              />
+            </div>
+            <button class="gomb" type="submit">Feliratkozom!</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sotet">
+      <div class="tartaly">
+        <div class="racs">
+          <div>
+            <h2>Kapcsolat</h2>
+            <p>
+              <a href="mailto:bufe@gmail.com">bufe@gmail.com</a>
+            </p>
+            <p><a href="tel:+36201234567">+36 20 123 4567</a></p>
+          </div>
+          <div>
+            <h2>Hol találsz minket?</h2>
+            <p>Az iskola földszintjén, a főbejárat mellett.</p>
+            <p>Nyitva: tanítási napokon, minden szünetben.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
