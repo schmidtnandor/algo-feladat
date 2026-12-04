@@ -1,0 +1,36 @@
+{
+  "formatum": "kioszto-hibajegyek-1",
+  "tesztelo_csapat": "A6",
+  "tesztelt_csapat": "A2",
+  "tesztelok": "Schmidt Nándor",
+  "tesztelt_fajl": "A2_titkos_adatokkal.html",
+  "mentve": "2026-12-04T11:12:48.625Z",
+  "eredmenyek": [
+    {
+      "teszt_kod": "FEL-05-T3",
+      "leiras": "Semmilyen információt nem jelöl kizárólag szín (pl. a kötelező mezőket felirat vagy jel is mutatja).",
+      "eredmeny": "sikeres",
+      "hibajegy": null
+    },
+    {
+      "teszt_kod": "MEG-17-T2",
+      "leiras": "Az oldal a megbízói interjún megtudott legalább két rejtett igényt láthatóan figyelembe veszi.",
+      "eredmeny": "sikeres",
+      "hibajegy": null
+    },
+    {
+      "teszt_kod": "PRO-14-T3",
+      "leiras": "Az elérhetőség egy pillantással látszik.",
+      "eredmeny": "sikertelen",
+      "hibajegy": {
+        "cim": "A megadott elérhetőségek nehezen felkereshetőek",
+        "lepesek": "Le kell görgetni az oldal aljára.",
+        "elvart": "Legalább egy olyan elérhetőség meg van adva, amelyhez nincs szükség a fizikai helyszín megközelítéséhez, és nem szükséges valamilyen egyéb csoport (pl. Messenger, WhatsApp) tagjának lenni a kívánt információ megszerzéséhez.",
+        "tenyleges": "Az oldalon feltüntetett elérhetőség egyikéhez (\"keress minket a játékesten\") szükséges az, hogy a kérdező fél tudja a klub helyét, a másikhoz (\"a klub üzenőfalán\") pedig nincs megadva link vagy más csatlakozási módszer, amellyel az új látogatók egyszerűen csatlakozni tudnának.",
+        "sulyossag": "közepes",
+        "statusz": "",
+        "indoklas": ""
+      }
+    }
+  ]
+}
